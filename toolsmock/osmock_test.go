@@ -121,6 +121,38 @@ func TestOsMockLink(t *testing.T) {
 	})
 }
 
+func TestOsMockLstat(t *testing.T) {
+	t.Helper()
+	osMock := toolsmock.GetOsMock()
+
+	t.Run("Testing Lstat", func(t *testing.T) {
+		var lstatReturn fs.FileInfo = toolsmock.GetFileInfoMock()
+
+		osMock.Mock.Lstat.AddReturnValue(&lstatReturn)
+		osMock.Mock.Lstat.AddReturnValue(&lstatReturn)
+		osMock.Mock.Lstat.AddReturnValue(&lstatReturn)
+
+		for i := 0; i < 3; i++ {
+			content, err := osMock.Lstat(fmt.Sprintf("test-name-%d", i))
+			assert.Equal(t, lstatReturn, content)
+			assert.Nil(t, err)
+		}
+
+		content, err := osMock.Lstat("test-input-error")
+		assert.Nil(t, content)
+		assert.Equal(t, fmt.Errorf("Lstat general error"), err)
+
+		assert.Equal(t, 4, osMock.Mock.Lstat.HasBeenCalled())
+		for i := 0; i < 3; i++ {
+			input := osMock.Mock.Lstat.GetInput(i)
+			assert.Equal(t, fmt.Sprintf("test-name-%d", i), input.Name)
+		}
+
+		input := osMock.Mock.Lstat.GetInput(3)
+		assert.Equal(t, "test-input-error", input.Name)
+	})
+}
+
 func TestOsMockMkdirAll(t *testing.T) {
 	t.Helper()
 	osMock := toolsmock.GetOsMock()
