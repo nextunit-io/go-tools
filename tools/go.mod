@@ -6,7 +6,7 @@ require (
 	github.com/aws/aws-sdk-go-v2 v1.48.0
 	github.com/aws/aws-sdk-go-v2/config v1.33.21
 	github.com/nextunit-io/go-tools/interfaces v0.0.0-20261124091021-a74318853475
-	github.com/nextunit-io/go-tools/toolsmock v0.0.0-20261124092332-ddd60c50d60f
+	github.com/nextunit-io/go-tools/toolsmock v0.0.0-20261202185129-ceb3d3ea0ece
 	github.com/stretchr/testify v1.12.1
 )
 

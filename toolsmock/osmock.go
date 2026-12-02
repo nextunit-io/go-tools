@@ -29,6 +29,12 @@ type osMockStruct struct {
 		},
 		bool,
 	]
+	Lstat *gomock.ToolMock[
+		struct {
+			Name string
+		},
+		os.FileInfo,
+	]
 	MkdirAll *gomock.ToolMock[
 		struct {
 			Path string
@@ -138,6 +144,12 @@ func GetOsMock() *OsMock {
 				},
 				bool,
 			](fmt.Errorf("Link general error")),
+			Lstat: gomock.GetMock[
+				struct {
+					Name string
+				},
+				os.FileInfo,
+			](fmt.Errorf("Lstat general error")),
 			MkdirAll: gomock.GetMock[
 				struct {
 					Path string
@@ -272,6 +284,21 @@ func (osMock *OsMock) Link(oldname, newname string) error {
 	}
 
 	return nil
+}
+
+func (osMock *OsMock) Lstat(name string) (os.FileInfo, error) {
+	osMock.Mock.Lstat.AddInput(struct {
+		Name string
+	}{
+		Name: name,
+	})
+
+	result, err := osMock.Mock.Lstat.GetNextResult()
+	if err != nil {
+		return nil, err
+	}
+
+	return *result, nil
 }
 
 func (osMock *OsMock) MkdirAll(path string, perm os.FileMode) error {

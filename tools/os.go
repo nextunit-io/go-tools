@@ -10,6 +10,7 @@ type OsInterface interface {
 	Create(name string) (interfaces.OsFileInterface, error)
 	CreateTemp(dir, pattern string) (interfaces.OsFileInterface, error)
 	Link(oldname, newname string) error
+	Lstat(name string) (os.FileInfo, error)
 	MkdirAll(path string, perm os.FileMode) error
 	MkdirTemp(dir, pattern string) (string, error)
 	Mkdir(name string, perm os.FileMode) error
@@ -51,6 +52,9 @@ func (defaultOsClient) CreateTemp(dir, pattern string) (interfaces.OsFileInterfa
 }
 func (defaultOsClient) Link(oldname, newname string) error {
 	return os.Link(oldname, newname)
+}
+func (defaultOsClient) Lstat(name string) (os.FileInfo, error) {
+	return os.Lstat(name)
 }
 func (defaultOsClient) MkdirAll(path string, perm os.FileMode) error {
 	return os.MkdirAll(path, perm)
