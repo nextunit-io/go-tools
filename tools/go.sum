@@ -30,8 +30,8 @@ github.com/nextunit-io/go-mock v0.0.0-20240911152234-c0b0103a4eca h1:ePf7TQDoy4X
 github.com/nextunit-io/go-mock v0.0.0-20240911152234-c0b0103a4eca/go.mod h1:kecyE7VJ/Cou30y3bWP0trAEXYJ+5hUun/5/2NUue0E=
 github.com/nextunit-io/go-tools/interfaces v0.0.0-20261124091021-a74318853475 h1:yzFoE4GsFdApR5lqkkwRn5RM0wwd+VOUVCUERU2RKOo=
 github.com/nextunit-io/go-tools/interfaces v0.0.0-20261124091021-a74318853475/go.mod h1:2ZzCgcNfhCYB6inZ/P7iDk2GVkwk/AZ5kpEZyPHwDvI=
-github.com/nextunit-io/go-tools/toolsmock v0.0.0-20261124092332-ddd60c50d60f h1:ZGMKsbDsPdS5uHaCRl0Zy4GRZuCOUduy0Zhucnwt2uw=
-github.com/nextunit-io/go-tools/toolsmock v0.0.0-20261124092332-ddd60c50d60f/go.mod h1:8qp/pI4CTvUHnJjkr5yNWJlDWWT8r79zWH53+q6H5IA=
+github.com/nextunit-io/go-tools/toolsmock v0.0.0-20261202185129-ceb3d3ea0ece h1:ne78/Nmu1Lvz6VQveBDmVcs7LQqXaJcWsafq4ZdcNHE=
+github.com/nextunit-io/go-tools/toolsmock v0.0.0-20261202185129-ceb3d3ea0ece/go.mod h1:8qp/pI4CTvUHnJjkr5yNWJlDWWT8r79zWH53+q6H5IA=
 github.com/stretchr/testify v1.12.1 h1:EuwCh5fleGS7H32xRwO3wRGT7DxrDhLAT6FF8MpWDWE=
 github.com/stretchr/testify v1.12.1/go.mod h1:MDEgiDPPsNp5cuIrHPPCyornHKgEVbtFUmoNlxoYthg=
 go.yaml.in/yaml/v3 v3.0.6 h1:zcDfvjXEqTQmpjniUBLc91xYJMB2c4QOFxEF/LCEckM=

@@ -2,6 +2,7 @@ package tools_test
 
 import (
 	"fmt"
+	"os"
 	"testing"
 
 	"github.com/nextunit-io/go-tools/interfaces"
@@ -63,6 +64,26 @@ func TestOsClientLink(t *testing.T) {
 	assert.Equal(t, "test-new-requested", client.Mock.Link.GetInput(1).Newname)
 	assert.Equal(t, "test-old-error", client.Mock.Link.GetInput(2).Oldname)
 	assert.Equal(t, "test-new-error", client.Mock.Link.GetInput(2).Newname)
+}
+
+func TestOsClientLstat(t *testing.T) {
+	client := toolsmock.GetOsMock()
+	tools.SetOsInstance(client)
+
+	var fileInfo os.FileInfo = toolsmock.GetFileInfoMock()
+	client.Mock.Lstat.AddReturnValue(&fileInfo)
+
+	result, err := tools.GetOsInstance().Lstat("test-name")
+	assert.Nil(t, err)
+	assert.Equal(t, fileInfo, result)
+
+	result, err = tools.GetOsInstance().Lstat("test-name-error")
+	assert.Nil(t, result)
+	assert.Equal(t, fmt.Errorf("Lstat general error"), err)
+
+	assert.Equal(t, 2, client.Mock.Lstat.HasBeenCalled())
+	assert.Equal(t, "test-name", client.Mock.Lstat.GetInput(0).Name)
+	assert.Equal(t, "test-name-error", client.Mock.Lstat.GetInput(1).Name)
 }
 
 func TestOsClientRename(t *testing.T) {
